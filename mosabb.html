@@ -1,0 +1,411 @@
+<!DOCTYPE 
+html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مؤسسة المستقبل التعليمية</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Tahoma;
+    direction:rtl;
+    background:#f4f4f4;
+    background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+    background-size:cover;
+    background-attachment:fixed;
+}
+header{
+    background:#004080;
+    color:white;
+    padding:20px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:yellow;
+}
+.page{
+    display:none;
+    padding:40px;
+    background:rgba(255,255,255,0.92);
+    margin:20px;
+    border-radius:15px;
+}
+
+.active{
+    display:block;
+}
+.hero{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero img{
+    width:320px;
+    max-width:100%;
+    border-radius:20px;
+    box-shadow:0 0 15px black;
+}
+
+.hero h2{
+    color:#004080;
+    margin-top:20px;
+}
+button{
+    background:#0080ff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0059b3;
+}
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:280px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px gray;
+    transition:0.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid gray;
+    box-sizing:border-box;
+}
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:50px;
+}
+
+hr{
+    margin:30px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>مؤسسة المستقبل التعليمية</h1>
+
+<nav>
+
+<a href="#" onclick="showPage('home')">الرئيسية</a>
+
+<a href="#" onclick="showPage('about')">عن المؤسسة</a>
+
+<a href="#" onclick="showPage('works')">الأعمال</a>
+
+<a href="#" onclick="showPage('programs')">البرامج الحسابية</a>
+
+<a href="#" onclick="showPage('contact')">التواصل</a>
+
+</nav>
+
+</header>
+<section id="home" class="page active">
+
+<div class="hero">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7">
+
+<h2 id="welcome"></h2>
+
+<p>
+مرحباً بكم في مؤسسة المستقبل التعليمية،
+نسعى لنشر المعرفة والتكنولوجيا وبناء جيل متميز.
+</p>
+
+<button onclick="welcomeMessage()">اضغط للترحيب</button>
+
+</div>
+
+</section>
+<section id="about" class="page">
+
+<h1>عن المؤسسة</h1>
+
+<p>
+مؤسسة تعليمية تهدف إلى تطوير التعليم
+وتقديم خدمات تقنية وبرمجية حديثة للطلاب.
+</p>
+
+<h2>رؤيتنا</h2>
+
+<p>
+بناء مجتمع متعلم باستخدام أحدث الوسائل التعليمية.
+</p>
+
+<h2>أهدافنا</h2>
+
+<ul>
+<li>تطوير مهارات الطلاب</li>
+<li>تقديم دورات تقنية</li>
+<li>دعم المشاريع التعليمية</li>
+</ul>
+
+</section>
+
+<section id="works" class="page">
+
+<h1>أعمال المؤسسة</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+
+<h2>دورات برمجة</h2>
+
+<p>دورات في HTML و CSS و JavaScript.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+
+<h2>ورش تقنية</h2>
+
+<p>ورش لتعليم البرمجة والتصميم.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644">
+
+<h2>مشاريع طلابية</h2>
+
+<p>الإشراف على مشاريع التخرج.</p>
+
+</div>
+
+</div>
+
+</section>
+<section id="programs" class="page">
+
+<h1>البرامج الحسابية</h1>
+
+<h2>حساب حجم الأسطوانة</h2>
+
+<input type="number" id="r" placeholder="أدخل نصف القطر">
+
+<input type="number" id="h" placeholder="أدخل الارتفاع">
+
+<button onclick="cylinder()">احسب</button>
+
+<p id="cylinderResult"></p>
+
+<hr>
+
+<h2>حساب مساحة الدائرة</h2>
+
+<input type="number" id="radius" placeholder="أدخل نصف القطر">
+
+<button onclick="circle()">احسب</button>
+
+<p id="circleResult"></p>
+
+<hr>
+
+<h2>حل معادلات الدرجة الثانية</h2>
+
+<input type="number" id="a" placeholder="a">
+
+<input type="number" id="b" placeholder="b">
+
+<input type="number" id="c" placeholder="c">
+
+<button onclick="quadratic()">حل المعادلة</button>
+
+<p id="quadResult"></p>
+
+</section>
+
+<section id="contact" class="page">
+
+<h1>التواصل مع المؤسسة</h1>
+
+<form>
+
+<input type="text" placeholder="الاسم">
+
+<input type="email" placeholder="البريد الإلكتروني">
+
+<textarea placeholder="اكتب رسالتك"></textarea>
+
+<button type="submit">إرسال</button>
+
+</form>
+
+</section>
+<footer>
+<p>
+
+</p>
+
+</footer>
+
+<script>
+function showPage(pageId){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+
+        page.classList.remove("active");
+
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+
+
+let userName = prompt("أدخل اسمك");
+
+if(userName == "" || userName == null){
+
+    userName = "زائر";
+}
+let now = new Date();
+
+let hour = now.getHours();
+
+let greeting = "";
+if(hour >= 5 && hour < 12){
+
+    greeting = "صباح الخير";
+
+}
+else if(hour >= 12 && hour < 18){
+
+    greeting = "مساء الخير";
+
+}
+else{
+
+    greeting = "مساء الخير";
+
+}
+document.getElementById("welcome").innerHTML =
+
+greeting + " " + userName + " 👋<br>مرحباً بك في مؤسسة المستقبل التعليمية";
+
+function welcomeMessage(){
+
+    alert(greeting + " " + userName);
+
+}
+function cylinder(){
+
+    let r = document.getElementById("r").value;
+
+    let h = document.getElementById("h").value;
+
+    let volume = 3.14 * r * r * h;
+
+    document.getElementById("cylinderResult").innerHTML =
+
+    "حجم الأسطوانة = " + volume;
+
+}
+
+function circle(){
+
+    let radius = document.getElementById("radius").value;
+
+    let area = 3.14 * radius * radius;
+
+    document.getElementById("circleResult").innerHTML =
+
+    "مساحة الدائرة = " + area;
+
+}
+
+function quadratic(){
+
+    let a = parseFloat(document.getElementById("a").value);
+
+    let b = parseFloat(document.getElementById("b").value);
+
+    let c = parseFloat(document.getElementById("c").value);
+
+    let d = (b*b) - (4*a*c);
+
+    if(d < 0){
+
+        document.getElementById("quadResult").innerHTML =
+
+        "لا توجد حلول حقيقية";
+
+    }
+
+    else{
+
+        let x1 = (-b + Math.sqrt(d)) / (2*a);
+
+        let x2 = (-b - Math.sqrt(d)) / (2*a);
+
+        document.getElementById("quadResult").innerHTML =
+
+        "X1 = " + x1 + "<br>X2 = " + x2;
+
+    }
+}
+
+</script>
+
+</body>
+</html>
